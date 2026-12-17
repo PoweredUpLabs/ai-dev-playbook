@@ -39,7 +39,7 @@ Centralized tracking solutions across Antigravity, Cursor, Claude, and Grok ensu
 | :--- | :--- | :--- | :--- |
 | [**SGB Limit**](https://github.com/salihbyk/SGB-Limit) | MIT / Free (Native Windows WPF x64) | Antigravity, Cursor, Claude, Codex, Grok Bot, TRAE, OpenCode Go | Sleek native taskbar and Dynamic Island widget; queries Antigravity cloud quota independent of IDE process status. |
 | [**Agent Island**](https://agent-island.dev/alternatives/codexbar/) | MIT / Free (Windows 10/11 & macOS) | Antigravity, Cursor, Claude Code, Codex, Grok | Real-time session state, user-turn notifications, threshold warnings, and weekly analytical summaries. |
-| [**AiUsageTray**](https://apps.microsoft.com/detail/9pn5l4h8rqlf?hl=en-US&gl=US) | Free (Microsoft Store) | Antigravity / Gemini, Cursor, Claude, Codex, GitHub Copilot | Zero-configuration, lightweight Windows notification area tray monitor. |
+| [**AiUsageTray**](https://github.com/PramudithaN/AiUsageTray) | Free (Microsoft Store) | Antigravity / Gemini, Cursor, Claude, Codex, GitHub Copilot | Zero-configuration, lightweight Windows notification area tray monitor. |
 | [**quota-usage-monitor**](https://github.com/rozsazoltan/quota-usage-monitor) | Open-Source / Portable (WinUI 3 / Scoop) | Codex, Grok Build, Copilot, OpenCode Go, and others | Portable standalone binary for taskbar monitoring with complete telemetry isolation. |
 
 *Note: Groq Cloud API endpoints utilize header-based rate limiting instead of consumer subscription allocation windows; these can be tracked via OpenRouter metrics or custom API header inspection scripts.*
