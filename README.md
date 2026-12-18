@@ -14,6 +14,8 @@ A lightweight, **tech-stack-agnostic** system for building software with AI codi
 * **5-Hour Quota-Reset Resume Timer:** Arm a 5-hour timer (reset at the top of a new quota cycle) solely to restart the micro-task chain cleanly in a fresh conversation if an active chain ran out of usage and stopped.
 * **Ultra-Low Prefill:** Specs are saved once as `SPEC.md` and sliced into `<= 50`-line task briefs (`docs/tasks/X.Y.md`). Global rules and project `AGENTS.md` stay razor-thin.
 
+> **New to coding or stuck on a term?** If you ever get confused by a term, step, or setup question, just ask your AI: ***"What does that mean?"*** — it will pause, explain it in plain English using [`00-tech-and-ai-glossary.md`](./00-tech-and-ai-glossary.md), and wait until you're ready to continue.
+
 ## First Steps by Harness (Cloud, Desktop, CLI & IDE)
 
 See [AI-Agnostic Harnesses, Model Routing & Handoffs](./03-workflows/01-ai-harnesses-and-routing.md) for rule placement, cloning vs. zero-clone workflows, and model routing details.
@@ -42,6 +44,8 @@ See [AI-Agnostic Harnesses, Model Routing & Handoffs](./03-workflows/01-ai-harne
 
 ```text
 Read the Playbook documents in this repository (`00-*.md`, `01-global-setup/`, `02-project-templates/`, and `03-workflows/`, including `02-project-templates/00-creating-a-project-spec.md` and `02-project-templates/04-base-tech-stacks.md`).
+
+- **Plain-English Help Anytime:** Remind me that if I ever get confused by a term, step, or setup question, I can simply ask "What does that mean?" at any point. Whenever I ask that, pause, explain it in plain English using `00-tech-and-ai-glossary.md`, and remind me I can ask "What does that mean?" anytime before continuing.
 
 1. Give me a concise, plain-English summary of this Playbook, what an AI harness and IDE are, and how its low-prefill, chained atomic-task workflow works. If I am new to GitHub, briefly explain branches, commits, PRs, merges, and GitHub Projects from `01-global-setup/04-github-basics-and-kanban.md` (plus terms from `00-tech-and-ai-glossary.md`).
 2. Repo Setup Check: Ask if I already have a target repo cloned locally; if not, explain cloning in plain English and give the exact attachment/clone steps for my chosen harness (Antigravity Web/Desktop/CLI/IDE, Claude Code, Codex, Cursor, or Hermes).
