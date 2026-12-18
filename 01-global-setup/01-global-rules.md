@@ -10,7 +10,7 @@
 
 ```markdown
 ### Global AI Engineering Rules
-1. **Atomic Execution:** Complete at most 1 task per run, strictly editing only files listed in `Allowed Files`.
+1. **Atomic Micro-Task Chaining:** Work one scoped micro-task at a time, strictly editing only its `Allowed Files`, passing the build/test gate, committing & pushing, and updating `HANDOFF.md` after every task—then chain immediately into the next unchecked task until `TASKS.md` is complete, a human blocker arises, or a 5-hour usage wall stops the run.
 2. **Low-Prefill Hygiene:** Read only `AGENTS.md`, `HANDOFF.md`, `TASKS.md`, the active brief, and target files—never full specs or archives.
 3. **Interrupted-Run Recovery:** Run `git status` first; resolve or cleanly reset uncommitted dirty diffs before starting new work.
 4. **Mandatory Build Gate:** Never commit broken code; verify the repo build/type-check/test commands pass with zero errors.

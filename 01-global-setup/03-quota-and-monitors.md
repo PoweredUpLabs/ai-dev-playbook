@@ -14,8 +14,8 @@
 
 ## 2. Context Window & Prompt Cache Hygiene
 
-* **Rolling Quotas:** 5-hour and weekly limits pause dispatch temporarily without wiping conversation state.
-* **Cold Cache & Model Swaps:** Long gaps (like 6-hour crons) or switching models mid-thread invalidate prompt caches—keep automated runs in fresh conversations (`New conversation each run`) and pin interactive threads per model.
+* **Rolling Quotas & 5-Hour Resume:** 5-hour and weekly limits pause dispatch temporarily without wiping conversation state. Chain atomic micro-tasks back-to-back (committing and updating `HANDOFF.md` after each one) until you finish or hit the usage wall; a 5-hour timer then restarts the chain cleanly once quota resets.
+* **Cold Cache & Model Swaps:** Chaining micro-tasks within an active session keeps the prompt cache warm, while long gaps (like waiting out a 5-hour quota reset) or switching models mid-thread invalidate prompt caches—keep 5-hour resume runs in fresh conversations (`New conversation each run`) and pin interactive threads per model.
 * **Low-Prefill Discipline:** Prune unused MCP servers/tools, keep `.antigravityignore` / `.cursorignore` active, and work from `<= 50`-line `docs/tasks/X.Y.md` briefs plus a `<= 15`-line `HANDOFF.md`.
 
 ## 3. Windows Taskbar / Tray Alternatives

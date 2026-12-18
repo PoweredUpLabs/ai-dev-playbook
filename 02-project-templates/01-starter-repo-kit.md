@@ -20,9 +20,10 @@ Strict constraint: 30 lines or fewer.
 
 ## Execution Loop
 1. Run `git status` first; finish or cleanly reset any interrupted dirty diff before starting new work.
-2. Execute **at most ONE** unchecked `[ ]` sub-task from `TASKS.md` per run.
+2. Pick the next unchecked `[ ]` micro-task from `TASKS.md` and read ONLY its `docs/tasks/X.Y.md` brief and `Allowed Files`.
 3. Verify exit checks via `<BUILD_CMD>` and `<TEST_CMD>` with zero errors.
-4. Commit & push to `main`, check `[x]` in `TASKS.md`, update `HANDOFF.md` (<= 15 lines), and STOP.
+4. Commit & push to `main`, check `[x]` in `TASKS.md`, and update `HANDOFF.md` (<= 15 lines).
+5. **Chain Immediately:** Repeat steps 2–4 back-to-back until all tasks in `TASKS.md` are `[x]`, a blocker requires human input, or a 5-hour usage wall stops the run (at which point the 5-hour resume timer restarts the chain).
 
 ## Project-Specific Invariants (Non-Negotiable)
 - <Project-Specific Invariant 1 — Non-negotiable architectural rule>

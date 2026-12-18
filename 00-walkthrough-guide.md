@@ -11,7 +11,7 @@ The Playbook is partitioned into four distinct logical partitions designed to tr
 | [`00-*.md`](./00-index-and-philosophy.md) | Start Here | Foundations, system philosophies, [Playbook Index](./00-index-and-philosophy.md), this walkthrough guide, and the [Plain-English Tech & AI Glossary](./00-tech-and-ai-glossary.md) for first-time builders. |
 | [`01-global-setup/`](./01-global-setup/01-global-rules.md) | Global Setup | Workstation configuration, account guardrails, Kanban practices, and quota telemetry. |
 | [`02-project-templates/`](./02-project-templates/00-creating-a-project-spec.md) | Per-Project Templates | [Creating a Project Spec (`SPEC.md`)](./02-project-templates/00-creating-a-project-spec.md), repository control files (`AGENTS.md`, `TASKS.md`, `HANDOFF.md`), stack selectors, and QA gates. |
-| [`03-workflows/`](./03-workflows/01-ai-harnesses-and-routing.md) | Workflows & Automation | Multi-harness routing engines, headless 6-hour cron loops, and Figma translation pipelines. |
+| [`03-workflows/`](./03-workflows/01-ai-harnesses-and-routing.md) | Workflows & Automation | Multi-harness routing engines, chained micro-tasks with 5-hour quota-reset resume timers, and Figma translation pipelines. |
 
 ## Phase 1: One-Time Machine & Account Setup
 
@@ -139,15 +139,15 @@ These procedural steps guide day-to-day active software construction, scheduled 
   * Delegate task management, project issue creation, and system operations to Hermes running local models (Qwen, Kimi, Gemma) at zero variable inference cost.
   * Preserve session isolation: maintain dedicated workspace threads per engine tier and never switch model types mid-conversation.
 
-### Step 9: Configure Autonomous Cloud Workers
+### Step 9: Chain Micro-Tasks & Arm the 5-Hour Resume Timer
 
-* **Reference Document:** [6-Hour Cloud Automation & Bootstrap](./03-workflows/02-cloud-automation-and-bootstrap.md)
-* **Configuration Target:** Cloud Job Scheduler (Cron)
+* **Reference Document:** [Chained Micro-Tasks, 5-Hour Resume Timer & Bootstrap](./03-workflows/02-cloud-automation-and-bootstrap.md)
+* **Configuration Target:** Execution Loop & 5-Hour Cloud Resume Timer
 * **Implementation Checklist:**
   * Run the one-shot specification slicer to populate atomic operational task briefs under `docs/tasks/`.
-  * Configure an automated job running on 6-hour cycles: `CRON_TZ=<YOUR_LOCAL_TIMEZONE> 0 */6 * * *`.
-  * Ensure runner execution mode is explicitly locked to instantiate a fresh conversation per run.
-  * Confirm the worker lifecycle handles each run cleanly: inspect working tree (`git status`), execute exactly one task from `TASKS.md`, pass CI/test validation, commit and push changes, record session context in `HANDOFF.md`, and terminate.
+  * Chain micro-tasks back-to-back-to-back inside active runs: after each task, pass CI/test validation, commit and push changes, check `[x]` in `TASKS.md`, update `HANDOFF.md`, and immediately start the next unchecked micro-task until the queue is done, a blocker arises, or you hit a 5-hour usage wall.
+  * Arm a recurring 5-hour resume timer (`CRON_TZ=<YOUR_LOCAL_TIMEZONE> 0 */5 * * *`, reset at the top of a new quota cycle, with `skip_if_still_running: true`) solely to restart the chain in a fresh conversation (`New conversation each run`) after a run stops at a 5-hour usage wall.
+  * Confirm every resumed run checks `git status` first to recover or cleanly reset any partial diff interrupted by the usage wall before continuing the chain.
 
 ### Step 10: Run the Figma-to-Code Pipeline
 
@@ -179,6 +179,6 @@ Review this matrix to verify which documents are mandatory for your delivery mod
 
 | Execution Context | Mandatory Documentation | Recommended to Skip |
 | :--- | :--- | :--- |
-| **Weekend 2–3 Day Prototype**<br>Rapid micro-apps, proofs-of-concept, hackathons | [README](./README.md)<br>[Global Rules](./01-global-setup/01-global-rules.md)<br>[Quota Monitors](./01-global-setup/03-quota-and-monitors.md)<br>[Creating a Project Spec](./02-project-templates/00-creating-a-project-spec.md)<br>[Starter Repo Kit](./02-project-templates/01-starter-repo-kit.md)<br>[6-Hour Cloud Automation](./03-workflows/02-cloud-automation-and-bootstrap.md)<br>[Compile, Host & Deploy](./03-workflows/04-compile-host-deploy.md) | [Dewey Classification](./02-project-templates/02-dewey-codes-and-versioning.md)<br>[ADR Repositories](./02-project-templates/03-decisions-adr-and-qa.md)<br>[SDK-First Dev](./02-project-templates/05-sdk-first-dev.md)<br>[Design-Driven Dev Pipeline](./03-workflows/03-design-driven-dev.md) |
+| **Weekend 2–3 Day Prototype**<br>Rapid micro-apps, proofs-of-concept, hackathons | [README](./README.md)<br>[Global Rules](./01-global-setup/01-global-rules.md)<br>[Quota Monitors](./01-global-setup/03-quota-and-monitors.md)<br>[Creating a Project Spec](./02-project-templates/00-creating-a-project-spec.md)<br>[Starter Repo Kit](./02-project-templates/01-starter-repo-kit.md)<br>[Chained Micro-Tasks & 5-Hour Resume Timer](./03-workflows/02-cloud-automation-and-bootstrap.md)<br>[Compile, Host & Deploy](./03-workflows/04-compile-host-deploy.md) | [Dewey Classification](./02-project-templates/02-dewey-codes-and-versioning.md)<br>[ADR Repositories](./02-project-templates/03-decisions-adr-and-qa.md)<br>[SDK-First Dev](./02-project-templates/05-sdk-first-dev.md)<br>[Design-Driven Dev Pipeline](./03-workflows/03-design-driven-dev.md) |
 | **Full Production App**<br>Commercial platforms, multi-tenant SaaS, enterprise core | Complete sequence across [`00-*.md`](./00-index-and-philosophy.md), [`01-global-setup/`](./01-global-setup/01-global-rules.md), [`02-project-templates/`](./02-project-templates/00-creating-a-project-spec.md), and [`03-workflows/`](./03-workflows/01-ai-harnesses-and-routing.md) | None |
-| **New to Git & AI Engineering**<br>Initial onboarding, first assisted repository build | [README](./README.md) *(run Onboarding Prompt)*<br>[Plain-English Glossary](./00-tech-and-ai-glossary.md)<br>[GitHub Basics & Kanban](./01-global-setup/04-github-basics-and-kanban.md)<br>[Creating a Project Spec](./02-project-templates/00-creating-a-project-spec.md)<br>[Base Tech Stacks](./02-project-templates/04-base-tech-stacks.md) | [Autonomous Cloud Crons](./03-workflows/02-cloud-automation-and-bootstrap.md)<br>Complex Multi-Model Handoffs |
+| **New to Git & AI Engineering**<br>Initial onboarding, first assisted repository build | [README](./README.md) *(run Onboarding Prompt)*<br>[Plain-English Glossary](./00-tech-and-ai-glossary.md)<br>[GitHub Basics & Kanban](./01-global-setup/04-github-basics-and-kanban.md)<br>[Creating a Project Spec](./02-project-templates/00-creating-a-project-spec.md)<br>[Base Tech Stacks](./02-project-templates/04-base-tech-stacks.md) | [5-Hour Resume Automation](./03-workflows/02-cloud-automation-and-bootstrap.md)<br>Complex Multi-Model Handoffs |
