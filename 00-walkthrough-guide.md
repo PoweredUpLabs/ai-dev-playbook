@@ -1,184 +1,171 @@
-# Step-by-Step Playbook Walkthrough Guide
+# Step-by-Step Playbook Walkthrough Guide (Agile Dev Cycle)
 
-While [`README.md`](./README.md) delivers a high-level overview and a copy-paste AI onboarding prompt, this guide provides a chronological walkthrough of every directory and file in the AI Development Playbook. Use this operational reference to understand the exact purpose of each artifact, identify the right moment to apply it, and recognize optional modules you can bypass.
+While [`README.md`](./README.md) delivers a quick overview and copy-paste AI onboarding prompt, this guide walks chronologically through the **7-Stage Agile Dev Cycle (`Stage 0` → `Stage 6`)**. Every stage defines clear **Entry Criteria**, **Step-by-Step Actions**, and a **Mandatory Validation Gate** before advancing—so you or your AI can always check `HANDOFF.md` (`Current Dev-Cycle Stage`) + `TASKS.md` and immediately answer: *"Where are we at, and what's the next step?"*
 
 ## Overview: Structural Organization
 
-The Playbook is partitioned into four distinct logical partitions designed to transition projects cleanly from initial workstation prep to production operations:
+The Playbook files are organized into four folders that power the 7-stage Agile Dev Cycle:
 
 | Partition | Scope | Focus Area |
 | :--- | :--- | :--- |
 | [`00-*.md`](./00-index-and-philosophy.md) | Start Here | Foundations, system philosophies, [Playbook Index](./00-index-and-philosophy.md), this walkthrough guide, and the [Plain-English Tech & AI Glossary](./00-tech-and-ai-glossary.md) for first-time builders. |
-| [`01-global-setup/`](./01-global-setup/01-global-rules.md) | Global Setup | Workstation configuration, account guardrails, Kanban practices, and quota telemetry. |
+| [`01-global-setup/`](./01-global-setup/01-global-rules.md) | Global Setup | Workstation configuration, CI/CD standards, GitHub Projects Kanban practices, and quota telemetry. |
 | [`02-project-templates/`](./02-project-templates/00-creating-a-project-spec.md) | Per-Project Templates | [Creating a Project Spec (`SPEC.md`)](./02-project-templates/00-creating-a-project-spec.md), repository control files (`AGENTS.md`, `TASKS.md`, `HANDOFF.md`), stack selectors, and QA gates. |
-| [`03-workflows/`](./03-workflows/01-ai-harnesses-and-routing.md) | Workflows & Automation | Multi-harness routing engines, chained micro-tasks with 5-hour quota-reset resume timers, and Figma translation pipelines. |
+| [`03-workflows/`](./03-workflows/01-ai-harnesses-and-routing.md) | Workflows & Automation | Multi-harness routing engines, chained micro-tasks with 5-hour quota-reset resume timers, design-driven pipelines, and release deployment. |
 
-## Phase 1: One-Time Machine & Account Setup
+---
 
-Complete these initial steps once per workstation or developer environment. Configurations established here persist globally across all downstream code repositories.
+## Stage 0: Intake & One-Time Workstation Setup
 
-### Step 1: Set Up GitHub & Project Tracking
+Complete machine-level setup once per developer workstation, and confirm your target project repo before writing any code.
 
-* **Reference Document:** [GitHub Basics, Kanban & Project Management](./01-global-setup/04-github-basics-and-kanban.md)
-* **Configuration Target:** Account-level VCS & Tracking
+* **Entry Criteria:** A new project idea or existing repo, plus access to `PoweredUpLabs/ai-dev-playbook` (read-only).
+
+### Step 0.1: Install Ultra-Light Global AI Rules & Quota Monitor
+
+* **Reference Documents:** [Global Rules (Antigravity, Cursor & Claude Code)](./01-global-setup/01-global-rules.md) · [Quota Optimization & Usage Monitors](./01-global-setup/03-quota-and-monitors.md)
 * **Implementation Checklist:**
-  * Review Git foundational definitions: `main`, topic branches, micro-commits, pull requests, and atomic issues.
-  * Initialize your source repository with `main` as the default branch.
-  * Launch a GitHub Projects Kanban workspace using default status transitions (`Backlog`, `Ready`, `In Progress`, `Done`), or establish connectivity with your external tracking platform (Linear, Jira, ClickUp, Monday.com, Asana, Plane, or Anytype).
+  * Copy the 8-line Global Rules block into your editor/harness user rules (Antigravity Global Instructions, Cursor User Rules, `~/.claude/CLAUDE.md`, or `~/.codex/AGENTS.md`).
+  * Disable unused MCP servers and background tools so they don't bloat prompt prefill.
+  * Install `akitaonrails/ai-usagebar` (or a tray alternative) to monitor 5-hour and weekly rolling quotas across providers.
 
-### Step 2: Install Ultra-Light Global AI Rules
-
-* **Reference Document:** [Global Rules (Antigravity, Cursor & Claude Code)](./01-global-setup/01-global-rules.md)
-* **Configuration Target:** Client Global Rule Settings
-* **Implementation Checklist:**
-  * Copy the unified 8-line engineering instruction block into your editor's global preferences:
-    * Antigravity: *Global Instructions*
-    * Cursor: *User Settings → Rules for AI*
-    * Claude CLI: `~/.claude/CLAUDE.md`
-    * Codex: `~/.codex/AGENTS.md`
-  * Deactivate unneeded Model Context Protocol (MCP) servers, native tools, and background skills to eliminate token prefill tax on basic prompts.
-
-### Step 3: Implement Centralized Quota Telemetry
-
-* **Reference Document:** [Quota Optimization & Usage Monitors](./01-global-setup/03-quota-and-monitors.md)
-* **Configuration Target:** OS Status Bar / System Tray
-* **Implementation Checklist:**
-  * Toggle the active context consumption meter inside your primary IDE workspace.
-  * Install `ai-usagebar` (Rust native utility for Linux/Windows environments) or a system tray alternative (SGB Limit, Agent Island, AiUsageTray, or `quota-usage-monitor`).
-  * Verify token thresholds and rate-limit counters across all API subscriptions within a single unified view.
-
-### Step 4: Establish Version Control & Pipeline Guardrails
-
-* **Reference Document:** [GitHub & Reusable CI Standards](./01-global-setup/02-github-and-ci.md)
-* **Configuration Target:** Repository Branch Protection Rules
-* **Implementation Checklist:**
-  * Verify `main` is designated as the default protected branch.
-  * Enable rules preventing unexpected branch deletion and force-pushes, ensuring owner override controls remain available.
-  * Restrict secrets to `.env.local` files and platform vault managers. Never check authentication credentials into source control.
-  * Review reusable CI action definitions to prevent execution loop overhead.
-
-## Phase 2: Spin Up a New Project
-
-Execute this phase every time you scaffold a new repository, functional module, or independent application build.
-
-### Step 0: Idea → 1-Page MVP Spec (`SPEC.md`)
-
-* **Reference Document:** [Creating a Project Spec (`SPEC.md`) Guide](./02-project-templates/00-creating-a-project-spec.md)
-* **Reference Artifact:** `SPEC.md` (Repository Root)
-* **Configuration Target:** Core Product Scope & Non-Goals
-* **Implementation Checklist:**
-  * Cut your product concept down into a concise 1-page specification before prompting AI engines or scaffolding code.
-  * Document three mandatory sections in `SPEC.md`: **Core Goal** (single-sentence problem statement), **3–5 Must-Have MVP Features** (strict functional boundary), and **Explicit Non-Goals** (distractions and features deliberately deferred).
-  * Keep the spec locked as an immutable boundary prior to running automated task slicers under `docs/tasks/`.
-
-### Step 5: Select Your Project Tech Stack
-
-* **Reference Document:** [Base Tech Stacks by Use Case & Language](./02-project-templates/04-base-tech-stacks.md)
-* **Configuration Target:** Architecture Specification
-* **Implementation Checklist:**
-  * Define core system constraints by matching project requirements against the catalog:
-    * Categorization: Web, Native Mobile, Desktop Client, Distributed APIs/AI, Containerized Infrastructure, or Real-time 3D/Games.
-    * Language Core: TypeScript, Python, Rust, C++, Go, or Dart.
-  * Lock down the four structural layers: Presentation Layer (Frontend), Engine/API Layer (Backend), Persistence Layer (Database), and Ingestion/RPC Connectors.
-
-### Step 5.5: Scaffold Architecture & Frontend/Backend Boundaries
-
-* **Reference Document:** [App Architecture, Scaffolding & Frontend-Backend Boundaries](./02-project-templates/06-architecture-and-scaffolding.md)
-* **Configuration Target:** Component Hierarchy & Modular Boundaries
-* **Implementation Checklist:**
-  * Decouple core business workflows and data models cleanly into a headless backend layer before binding UI presentation.
-  * Map visual wireframes systematically down the component hierarchy: **Shell → Frames → Pages → Components**.
-  * Scaffold and test a single end-to-end vertical slice across all layers prior to horizontal expansion.
-
-### Step 6: Deploy the Repository Starter Kit
-
-* **Reference Document:** [Starter Repo Kit (AGENTS, TASKS, HANDOFF, Ignore)](./02-project-templates/01-starter-repo-kit.md)
-* **Configuration Target:** Repository Root
-* **Implementation Checklist:**
-  * **`AGENTS.md`**: Restrict strictly to 30–40 lines. Detail operational stack commands, run/build instructions, and immovable architectural constraints.
-  * **`TASKS.md`**: Build the execution registry with explicit column definitions: `Task ID`, `Allowed Files`, `Target Model`, and `Exit Verification Command`.
-  * **`HANDOFF.md`**: Initialize a lightweight operational session scratchpad capped at 15 lines of rolling context.
-  * **`.antigravityignore` / `.cursorignore`**: Exclude generated assets, caches, dependencies (`node_modules/`, `dist/`, `target/`), and raw specification documents from agent context ingestion.
-  * **`docs/tasks/X.Y.md`**: Decompose project specs into discrete task briefs not exceeding 50 lines per file.
-
-### Step 7: Enforce QA Gates and Module Standards
-
-* **Reference Document:** [Decision Queue, ADR & Multi-Stack QA Templates](./02-project-templates/03-decisions-adr-and-qa.md) & [Base Dewey Code System & Versioning](./02-project-templates/02-dewey-codes-and-versioning.md)
-* **Configuration Target:** Testing Scripts & Directory Layouts
-* **Mandatory Quality Gates:**
-  * Extract the single verification routine corresponding to your runtime environment from the Multi-Stack QA Matrix (e.g., `vitest` / Playwright for TypeScript, `cargo test` for Rust, `pytest` for Python, `go test` for Go).
-  * Embed the validation command directly into the base instructions in `AGENTS.md`.
-* **Optional Architectural Additions (Apply as Needed):**
-  * Enterprise / Multi-Module Monorepos: Implement Dewey Decimal structural identifiers (`LLL.MMM.CCC.III.PPP`) and dual-track release versioning (SemVer paired with `vYY.MM.DDbX`).
-  * High-Governance Systems: Instantiate `docs/DECISIONS_QUEUE.md` and `docs/adr/` logs to record architectural decisions.
-  * Rapid Prototypes: Skip Dewey classifications and formal ADR registries to preserve context space and velocity.
-
-### Step 7.5: Design Your SDK as Customer #0
-
-* **Reference Document:** [SDK-First Development & External Dev Guide](./02-project-templates/05-sdk-first-dev.md)
-* **Configuration Target:** Core Public Interfaces & Consumer Abstractions
-* **Implementation Checklist (Optional for prototypes; recommended for platforms/modular apps):**
-  * Execute development according to the **Full Triad** lifecycle sequence: **Design Tokens/Mount Points → SDK Contract → Fenced TDD Tests → Build as Customer #0**.
-  * Establish typed client library interfaces and SDK contracts before writing internal backend implementation code.
-  * Write end-to-end consumer tests against mock SDK targets to guard contract surfaces prior to feature rollout.
-  * Consume your own SDK when building client frontends and services, treating your core application as Customer #0.
-
-## Phase 3: Run, Automate & Scale
-
-These procedural steps guide day-to-day active software construction, scheduled automation, and UI system integration.
-
-### Step 8: Multi-Harness Integration & Routing
+### Step 0.2: Confirm Target Repo & Multi-Harness Setup
 
 * **Reference Document:** [AI-Agnostic Harnesses, Model Routing & Handoffs](./03-workflows/01-ai-harnesses-and-routing.md)
-* **Configuration Target:** Workspace AI Model Configuration
 * **Implementation Checklist:**
-  * Apply the Universal Adapter principle: maintain a single source of truth in `AGENTS.md` and reference it directly from secondary configs (`CLAUDE.md`, `.cursor/rules`).
-  * Route algorithmic tasks, structural blueprints, and schema planning to Tier 2 reasoning engines.
-  * Route daily code implementation, component scaffolding, and refactoring tasks to Tier 1 development models.
-  * Route localized lint repairs, documentation updates, and small syntax changes to Tier 3 lightweight models.
-  * Delegate task management, project issue creation, and system operations to Hermes running local models (Qwen, Kimi, Gemma) at zero variable inference cost.
-  * Preserve session isolation: maintain dedicated workspace threads per engine tier and never switch model types mid-conversation.
+  * Create or attach **your own target repository** on GitHub with `main` as the default branch (treat `PoweredUpLabs/ai-dev-playbook` strictly as read-only).
+  * Confirm which AI harnesses you will use (Antigravity Web/Desktop/CLI/IDE, Claude Code, Codex, Cursor, or Hermes) and keep one canonical `AGENTS.md` as the single source of truth.
+* **Stage 0 Exit Gate:** Target repo exists on `main`, Global Rules are active, and the AI knows your harness and local IANA timezone (`CRON_TZ`).
 
-### Step 9: Chain Micro-Tasks & Arm the 5-Hour Resume Timer
+---
 
-* **Reference Document:** [Chained Micro-Tasks, 5-Hour Resume Timer & Bootstrap](./03-workflows/02-cloud-automation-and-bootstrap.md)
-* **Configuration Target:** Execution Loop & 5-Hour Cloud Resume Timer
+## Stage 1: Spec & Architecture Lock (Before Planning or Coding)
+
+Lock down *what* you are building, *which* tech stack powers it, and *how* the boundaries fit together before creating tasks or writing code.
+
+* **Entry Criteria:** Stage 0 Exit Gate passed.
+
+### Step 1.1: Idea → 1-Page MVP Spec (`SPEC.md`)
+
+* **Reference Document:** [Creating a Project Spec (`SPEC.md`) Guide](./02-project-templates/00-creating-a-project-spec.md)
 * **Implementation Checklist:**
-  * Run the one-shot specification slicer to populate atomic operational task briefs under `docs/tasks/`.
-  * Chain micro-tasks back-to-back-to-back inside active runs: after each task, pass CI/test validation, commit and push changes, check `[x]` in `TASKS.md`, update `HANDOFF.md`, and immediately start the next unchecked micro-task until the queue is done, a blocker arises, or you hit a 5-hour usage wall.
-  * Arm a recurring 5-hour resume timer (`CRON_TZ=<YOUR_LOCAL_TIMEZONE> 0 */5 * * *`, reset at the top of a new quota cycle, with `skip_if_still_running: true`) solely to restart the chain in a fresh conversation (`New conversation each run`) after a run stops at a 5-hour usage wall.
-  * Confirm every resumed run checks `git status` first to recover or cleanly reset any partial diff interrupted by the usage wall before continuing the chain.
+  * Cut your concept down into a concise 1-page `SPEC.md` in the target repo root: **Core Goal**, **3–5 Must-Have MVP Features**, **Data & Connectors**, **Non-Negotiable Invariants**, and **Explicit Non-Goals**.
+  * Lock `SPEC.md` as an immutable scope boundary before slicing tasks.
 
-### Step 10: Run the Figma-to-Code Pipeline
+### Step 1.2: Select Your Tech Stack & Scaffolding Boundaries
 
-* **Reference Document:** [Design-Driven Development (Figma & Alternatives)](./03-workflows/03-design-driven-dev.md)
-* **Configuration Target:** Design-to-Development Bridge
+* **Reference Documents:** [Base Tech Stacks by Use Case & Language](./02-project-templates/04-base-tech-stacks.md) · [App Architecture, Scaffolding & Frontend-Backend Boundaries](./02-project-templates/06-architecture-and-scaffolding.md)
 * **Implementation Checklist:**
-  * Select your design tooling: Figma is recommended for full ecosystem integrations; Penpot or Pencil provide open-source and local alternatives.
-  * Organize workspace frames using the 3-Page layout: `Foundry` (core tokens), `AI Staging` (isolated clean frames), and `Production Wireframes`.
-  * Standardize reusable UI components using explicit property toggles and variable color modes.
-  * Export structured design tokens directly as CSS variables, Tailwind configuration maps, or Slint declarations (`design-tokens.slint`).
-  * Strip placeholder mock data from layout frames before handing interfaces to agents for backend data binding.
-  * Link finalized components and design frame URLs directly into GitHub Kanban Issues before dispatching tasks to coding agents.
+  * Lock your **Frontend**, **Backend**, **Database**, **Connectors**, and exact 1-line `<BUILD_CMD>` and `<TEST_CMD>`.
+  * Separate your headless Backend (`backend/` or `crates/`) from your visual Frontend (**Shell → Frames → Pages → Components**) via a typed `contracts/` boundary.
 
-### Step 11: Compile, Host & Deploy
+### Step 1.3: Optional Modules — Design Tokens, SDK-First & Dewey/ADRs
 
+* **Reference Documents:** [Design-Driven Development (Figma & Alternatives)](./03-workflows/03-design-driven-dev.md) · [SDK-First Development & External Dev Guide](./02-project-templates/05-sdk-first-dev.md) · [Base Dewey Code System & Versioning](./02-project-templates/02-dewey-codes-and-versioning.md)
+* **Implementation Checklist (Pick Only What Fits Your Project):**
+  * **UI-Heavy Apps:** Organize Figma/Penpot into the 3-Page layout (`Foundry`, `AI Staging`, `Production Wireframes`) and export semantic design tokens (`tokens.css` / `design-tokens.slint`).
+  * **Platforms / Plugin Apps:** Follow the **Full Triad** (**Design Tokens/Mount Points → SDK Contract → Fenced TDD Tests → Build as Customer #0**).
+  * **Enterprise / Multi-Module Repos:** Enable Dewey codes (`LLL.MMM.CCC.III.PPP`), Dual-Track versioning (`vMAJOR.MINOR.PATCH` + `vYY.MM.DDbX`), and `docs/DECISIONS_QUEUE.md` + `docs/adr/`. *(Skip for 2–3 day prototypes.)*
+* **Stage 1 Exit Gate:** Human explicitly confirms `SPEC.md`, chosen tech stack, `<BUILD_CMD>` / `<TEST_CMD>`, and optional modules.
+
+---
+
+## Stage 2: Plan, GitHub Projects Kanban & Task Slicing
+
+Translate `SPEC.md` into an organized Agile backlog with clear task states *before* writing application code.
+
+* **Entry Criteria:** Stage 1 Exit Gate passed (`SPEC.md` and stack confirmed).
+
+### Step 2.1: Set Up GitHub Projects Kanban & Seed Issues
+
+* **Reference Document:** [GitHub Basics, Kanban & Project Management](./01-global-setup/04-github-basics-and-kanban.md)
+* **Implementation Checklist:**
+  * Create a **GitHub Projects** Kanban board (or connect Linear/Jira/ClickUp/Plane) with explicit task states: **`Backlog` → `Ready` → `In Progress` → `In Review / QA` → `Done`**.
+  * Enable GitHub Projects built-in automations (*Item added* → `Ready`, *PR linked* → `In Review / QA`, *Issue closed / PR merged* → `Done`).
+  * Create numbered GitHub Issues (`#1`, `#2`, `#3`, ...) for your Stage 3 Pre-Dev setup, Milestone 1 micro-tasks, and Milestone QA Review Gate.
+
+### Step 2.2: Deploy Starter Repo Kit & Slice `docs/tasks/`
+
+* **Reference Document:** [Starter Repo Kit (AGENTS, TASKS, HANDOFF, Ignore)](./02-project-templates/01-starter-repo-kit.md)
+* **Implementation Checklist:**
+  * Create **`AGENTS.md`** (<= 35 lines), **`TASKS.md`** (synced 1:1 with GitHub Issue `#N`, Stage 3 Pre-Dev row `0.1`, and `QA-X` Periodic QA Review Gate rows), and **`HANDOFF.md`** (<= 15 lines, initialized to `Stage 3 — Pre-Dev CI/CD & Smoke Validation`).
+  * Create **`.antigravityignore` / `.cursorignore` / `.gitignore`** ignoring `node_modules/`, `dist/`, `target/`, `SPEC.md`, and `.ai-dev-playbook/`.
+  * Slice `SPEC.md` into `<= 50`-line atomic task briefs in `docs/tasks/X.Y.md`.
+  * Uninstall any temporary `.ai-dev-playbook/` folder and detach `PoweredUpLabs/ai-dev-playbook` from your cloud workspace.
+* **Stage 2 Exit Gate:** `TASKS.md`, `HANDOFF.md`, `AGENTS.md`, ignore files, and `docs/tasks/` are committed to `main`, Kanban cards sit in `Ready`, and the Playbook reference is cleanly detached/uninstalled.
+
+---
+
+## Stage 3: Pre-Dev CI/CD & Smoke Validation Checkpoint (Mandatory Gate Before Feature Coding)
+
+Never start chaining feature micro-tasks into a repo that has no CI pipeline or smoke test. Stage 3 proves the pipeline, tests, and Kanban automation work end-to-end on a minimal skeleton first.
+
+* **Entry Criteria:** Stage 2 Exit Gate passed.
+* **Reference Documents:** [GitHub & Reusable CI Standards](./01-global-setup/02-github-and-ci.md) · [Decision Queue, ADR & Multi-Stack QA Templates](./02-project-templates/03-decisions-adr-and-qa.md)
+* **Implementation Checklist:**
+  * Wire a formal **GitHub Actions CI workflow** (`.github/workflows/ci.yml`) running on pushes and PRs to `main` (install → lint/type-check → build → `@core` smoke test).
+  * Enable **Branch Protection** on `main` (block deletion and force-pushes, require passing CI checks, keep owner/admin bypass).
+  * Confirm secrets live strictly in `.env.local` (never committed) and GitHub Organization/Repo Secrets.
+  * Scaffold the minimal empty app shell + one passing **`@core` smoke test** (Task `0.1` / `#1`) and push to `main` with `Closes #1`.
+* **Stage 3 Exit Gate (Required Before Active Dev Begins):**
+  * [ ] GitHub Actions CI workflow is **green** on `main`.
+  * [ ] Local `<BUILD_CMD> && <TEST_CMD>` passes with zero errors.
+  * [ ] Issue `#1` auto-closed and moved to **`Done`** on your GitHub Projects Kanban board.
+  * [ ] `HANDOFF.md` updated to `Stage 4 — Active Dev (Chained Micro-Tasks)`.
+
+---
+
+## Stage 4: Active Development (Chained Atomic Micro-Tasks + 5-Hour Resume Timer)
+
+Now execute feature work at full speed using back-to-back micro-task chaining with per-task commits and Kanban syncing.
+
+* **Entry Criteria:** Stage 3 Exit Gate passed (green CI on `main`).
+* **Reference Documents:** [Chained Micro-Tasks, 5-Hour Resume Timer & Bootstrap](./03-workflows/02-cloud-automation-and-bootstrap.md) · [AI-Agnostic Harnesses, Model Routing & Handoffs](./03-workflows/01-ai-harnesses-and-routing.md)
+* **Implementation Checklist:**
+  * Run `git status` first to ensure a clean tree (or recover/reset any partial diff from an interrupted run).
+  * Execute unchecked `[ ]` micro-tasks from `TASKS.md` **back-to-back**: for each task, move its Kanban card to **`In Progress`**, read ONLY its `docs/tasks/X.Y.md` brief and `Allowed Files`, implement it, pass `<BUILD_CMD> && <TEST_CMD>`, commit & push with `Closes #<issue>` (auto-moving the card to **`Done`**), mark `[x]` in `TASKS.md`, and update `HANDOFF.md`.
+  * Route tasks to the right model tier (Tier 2 heavy architecture, Tier 1 daily builds, Tier 3 fast lint/docs, Tier 4 local Hermes PM/triage) and never switch models mid-thread.
+  * Arm a recurring **5-hour quota-reset resume timer** (`CRON_TZ=<YOUR_LOCAL_TIMEZONE> 0 */5 * * *`, reset at the top of a new cycle, `skip_if_still_running: true`, `New conversation each run`) solely to restart the chain cleanly if an active run hits a 5-hour usage wall.
+* **Stage 4 Exit Gate (Pause Trigger):** Stop chaining immediately when you reach a **`QA-X` Periodic QA Review Gate** row in `TASKS.md`, hit a human blocker, or finish all milestone tasks.
+
+---
+
+## Stage 5: Mandatory Periodic QA Review Gate
+
+Run this checkpoint at **every milestone / epic boundary** (or every **3–5 chained micro-tasks**) before starting the next batch of features.
+
+* **Entry Criteria:** Current milestone's Stage 4 micro-tasks are `[x]` and CI is green on `main`.
+* **Reference Document:** [Decision Queue, ADR & Multi-Stack QA Templates](./02-project-templates/03-decisions-adr-and-qa.md)
+* **Implementation Checklist:**
+  * Update `HANDOFF.md` to `Stage 5 — Periodic QA Review Gate (QA-X)` and move the milestone review card to **`In Review / QA`**.
+  * Run the **full validation suite** for your stack: build + linter + type-checker + unit/integration tests + E2E / visual `/browser` verification (and strip any leftover ghost/mock data).
+  * Audit implemented behavior line-by-line against `SPEC.md` MVP criteria and security/secret hygiene (zero committed keys).
+  * Log any discovered bugs as GitHub Issues (`B-####`) in **`Ready`** and resolve regressions before advancing.
+  * Present a concise milestone summary (what shipped, test results, live preview/screenshots) for quick **human sign-off**.
+* **Stage 5 Exit Gate:** Zero failing tests, zero unresolved regressions, `QA-X` checked `[x]`, and human sign-off granted to either **loop back to Stage 4** (next milestone) or **advance to Stage 6** (release/deploy).
+
+---
+
+## Stage 6: Compile, Release & Deploy
+
+Ship validated milestones cleanly to users and prepare the next Agile iteration.
+
+* **Entry Criteria:** Final Milestone Stage 5 QA Review Gate passed with human sign-off.
 * **Reference Document:** [Compile, Host & Deploy Playbook](./03-workflows/04-compile-host-deploy.md)
-* **Configuration Target:** Production Hosting & Release Delivery
 * **Implementation Checklist:**
-  * Select target deployment topology based on architecture:
-    * Static / JAMstack Frontends: Cloudflare Pages or Vercel.
-    * Backend Services & APIs: Railway or Fly.io.
-    * Self-Hosted Infrastructure: Coolify, Dokploy, or Docker Compose setups.
-    * Native Clients: Automated build pipelines releasing signed binaries to GitHub Releases.
-  * Execute the 6-point pre-deploy verification checklist: clean build pass, test suite clearance, environment variable verification, domain/TLS configuration, observability check, and rollback plan validation.
+  * Select your target deployment topology: Cloudflare Pages / Vercel (static & web), Railway / Fly.io (APIs), Coolify / Dokploy / Docker Compose (self-hosted), or GitHub Releases matrix (native desktop/mobile).
+  * Stamp Dual-Track version (`vMAJOR.MINOR.PATCH` + `vYY.MM.DDbX`) and complete the 6-point pre-deploy verification checklist (clean CI build, secrets audit, DB migration dry-run, version stamp, `/health` check, verified rollback artifact).
+  * Tag and publish the GitHub Release, close the milestone on GitHub Projects Kanban, and update `HANDOFF.md` (`Stage 6 Complete` → ready to loop back to **Stage 1/2** for the next release cycle).
+* **Stage 6 Exit Gate:** Production build live, release tag published, `/health` green, rollback path verified.
+
+---
 
 ## Decision Matrix: Documentation Requirement by Scenario
 
-Review this matrix to verify which documents are mandatory for your delivery model and which can be safely omitted.
+Review this matrix to verify which stages and documents are mandatory for your delivery model and which can be safely omitted.
 
-| Execution Context | Mandatory Documentation | Recommended to Skip |
+| Execution Context | Mandatory Stages & Documentation | Recommended to Skip |
 | :--- | :--- | :--- |
-| **Weekend 2–3 Day Prototype**<br>Rapid micro-apps, proofs-of-concept, hackathons | [README](./README.md)<br>[Global Rules](./01-global-setup/01-global-rules.md)<br>[Quota Monitors](./01-global-setup/03-quota-and-monitors.md)<br>[Creating a Project Spec](./02-project-templates/00-creating-a-project-spec.md)<br>[Starter Repo Kit](./02-project-templates/01-starter-repo-kit.md)<br>[Chained Micro-Tasks & 5-Hour Resume Timer](./03-workflows/02-cloud-automation-and-bootstrap.md)<br>[Compile, Host & Deploy](./03-workflows/04-compile-host-deploy.md) | [Dewey Classification](./02-project-templates/02-dewey-codes-and-versioning.md)<br>[ADR Repositories](./02-project-templates/03-decisions-adr-and-qa.md)<br>[SDK-First Dev](./02-project-templates/05-sdk-first-dev.md)<br>[Design-Driven Dev Pipeline](./03-workflows/03-design-driven-dev.md) |
-| **Full Production App**<br>Commercial platforms, multi-tenant SaaS, enterprise core | Complete sequence across [`00-*.md`](./00-index-and-philosophy.md), [`01-global-setup/`](./01-global-setup/01-global-rules.md), [`02-project-templates/`](./02-project-templates/00-creating-a-project-spec.md), and [`03-workflows/`](./03-workflows/01-ai-harnesses-and-routing.md) | None |
-| **New to Git & AI Engineering**<br>Initial onboarding, first assisted repository build | [README](./README.md) *(run Onboarding Prompt)*<br>[Plain-English Glossary](./00-tech-and-ai-glossary.md)<br>[GitHub Basics & Kanban](./01-global-setup/04-github-basics-and-kanban.md)<br>[Creating a Project Spec](./02-project-templates/00-creating-a-project-spec.md)<br>[Base Tech Stacks](./02-project-templates/04-base-tech-stacks.md) | [5-Hour Resume Automation](./03-workflows/02-cloud-automation-and-bootstrap.md)<br>Complex Multi-Model Handoffs |
+| **Weekend 2–3 Day Prototype**<br>Rapid micro-apps, proofs-of-concept, hackathons | Stages 0–4 + lightweight Stage 5 smoke check & Stage 6 deploy:<br>[README](./README.md)<br>[Global Rules](./01-global-setup/01-global-rules.md)<br>[Quota Monitors](./01-global-setup/03-quota-and-monitors.md)<br>[Creating a Project Spec](./02-project-templates/00-creating-a-project-spec.md)<br>[Starter Repo Kit](./02-project-templates/01-starter-repo-kit.md)<br>[Chained Micro-Tasks & 5-Hour Resume Timer](./03-workflows/02-cloud-automation-and-bootstrap.md)<br>[Compile, Host & Deploy](./03-workflows/04-compile-host-deploy.md) | [Dewey Classification](./02-project-templates/02-dewey-codes-and-versioning.md)<br>[ADR Repositories](./02-project-templates/03-decisions-adr-and-qa.md)<br>[SDK-First Dev](./02-project-templates/05-sdk-first-dev.md)<br>[Design-Driven Dev Pipeline](./03-workflows/03-design-driven-dev.md) |
+| **Full Production App**<br>Commercial platforms, multi-tenant SaaS, enterprise core | All 7 Stages (`Stage 0` → `Stage 6`) across [`00-*.md`](./00-index-and-philosophy.md), [`01-global-setup/`](./01-global-setup/01-global-rules.md), [`02-project-templates/`](./02-project-templates/00-creating-a-project-spec.md), and [`03-workflows/`](./03-workflows/01-ai-harnesses-and-routing.md) | None |
+| **New to Git & AI Engineering**<br>Initial onboarding, first assisted repository build | Stages 0–3 guided interactively with your AI:<br>[README](./README.md) *(run Onboarding Prompt)*<br>[Plain-English Glossary](./00-tech-and-ai-glossary.md)<br>[GitHub Basics & Kanban](./01-global-setup/04-github-basics-and-kanban.md)<br>[Creating a Project Spec](./02-project-templates/00-creating-a-project-spec.md)<br>[Base Tech Stacks](./02-project-templates/04-base-tech-stacks.md) | [5-Hour Resume Automation](./03-workflows/02-cloud-automation-and-bootstrap.md)<br>Complex Multi-Model Handoffs |

@@ -49,22 +49,24 @@ Before writing or modifying any repository files, pause and prompt the user to c
 
 Wait for the user's response before proceeding to Step 1.
 
-### Step 1: Pull Spec Once & Slice Into Atomic Briefs
+### Step 1: Pull Spec Once, Set Up Kanban & Slice Into Atomic Briefs (Stages 1–2)
 1. Read `<DRIVE_SPEC_NAME>` from the attached Google Drive folder (or local path) and save it to `SPEC.md` in `<ORG/REPO>` root (or draft `SPEC.md` from a plain-English description using `02-project-templates/00-creating-a-project-spec.md`).
-2. Slice `SPEC.md` into small, self-contained task briefs inside `docs/tasks/` (`1.1.md`, `1.2.md`, ...), each <= 50 lines, containing ONLY the exact interfaces, formulas, and exit checks needed for that single sub-task.
-3. Create `.antigravityignore` ignoring dependency/build directories (`node_modules/`, `dist/`, `target/`), `.git/`, and `SPEC.md`.
-4. Create `TASKS.md` with columns: `Done | ID | Scope | Allowed Files | Target Model | Exit Check` (incorporating ticket IDs where applicable).
-5. Create `HANDOFF.md` (<= 15 lines) tracking Release/Build Stamp (`v0.1.0` / `vYY.MM.DDb1`), Last Completed Sub-Task, Last Passing Commit, Next Sub-Task, and Blockers.
-6. Create a concise `AGENTS.md` (<= 30–40 lines) incorporating the confirmed tech stack, `<BUILD_AND_TEST_COMMAND>`, non-negotiable invariants, low-prefill read rules, and the chained micro-task execution loop (checkpointing after every micro-task and chaining back-to-back until done, blocked, or hitting a 5-hour usage wall).
-7. Remove any temporary `.ai-dev-playbook/` drop-in folder if one was created, commit and push all setup files to `<ORG/REPO>` on `<DEFAULT_BRANCH>`, and remind the user to detach `PoweredUpLabs/ai-dev-playbook` from their cloud workspace.
+2. Set up the **GitHub Projects Kanban board** (`Backlog` -> `Ready` -> `In Progress` -> `In Review / QA` -> `Done`) and create numbered GitHub Issues for Stage 3 Pre-Dev CI/Smoke (`#1`), Milestone 1 micro-tasks, and the Milestone `QA-1` Review Gate.
+3. Slice `SPEC.md` into small, self-contained task briefs inside `docs/tasks/` (`1.1.md`, `1.2.md`, ...), each <= 50 lines, containing ONLY the exact interfaces, formulas, and exit checks needed for that single sub-task.
+4. Create `.antigravityignore` (and ensure `.gitignore` includes) dependency/build directories (`node_modules/`, `dist/`, `target/`), `.git/`, `.ai-dev-playbook/`, and `SPEC.md`.
+5. Create `TASKS.md` with columns: `Done | ID | Stage / Issue | Scope | Allowed Files | Target Model | Exit Check`—starting with Task `0.1` (`Stage 3 · #1` Pre-Dev CI/CD & `@core` smoke test) and inserting a `QA-X` (`Stage 5 · Periodic QA Review Gate`) row at every milestone or every 3–5 micro-tasks.
+6. Create `HANDOFF.md` (<= 15 lines) tracking `Current Dev-Cycle Stage` (`Stage 3 — Pre-Dev CI/CD & Smoke Validation`), Release/Build Stamp (`v0.1.0` / `vYY.MM.DDb1`), Last Completed Task, Last Passing Commit, Next Task / QA Gate, and Blockers.
+7. Create a concise `AGENTS.md` (<= 35 lines) incorporating the confirmed tech stack, `<BUILD_AND_TEST_COMMAND>`, non-negotiable invariants, low-prefill read rules, Stage 3 Pre-Dev CI gate, and the chained micro-task loop that pauses at `QA-X` Periodic QA Review Gates.
+8. Remove any temporary `.ai-dev-playbook/` drop-in folder if one was created, commit and push all setup files to `<ORG/REPO>` on `<DEFAULT_BRANCH>`, and remind the user to detach `PoweredUpLabs/ai-dev-playbook` from their cloud workspace.
 
-### Step 2: Arm the 5-Hour Quota-Reset Resume Timer & Start the Chain
-Use `/automation` (or scheduled triggers) to create a 5-hour resume timer—reset at the top of each new quota cycle—solely to restart the chain whenever a run hits a 5-hour usage wall:
-- Name: `<REPO> 5h Chain Resume`
-- Schedule: `CRON_TZ=<YOUR_LOCAL_TIMEZONE> 0 */5 * * *` (or `0 */5 * * *` for UTC; reset at the top of the cycle when starting fresh)
-- Overlap Guard: `skip_if_still_running: true` (do not interrupt an active chain)
-- Runs in: `New conversation each run`
-- Model: `Gemini 4 Neon`
-- Prompt: "Read `AGENTS.md`, `HANDOFF.md`, and `TASKS.md`. If all items in `TASKS.md` are `[x]`, output 'BUILD COMPLETE — disable this automation' and exit immediately. Otherwise run `git status` to recover or cleanly reset any interrupted partial diff, then enter the micro-task chain loop: for each next unchecked `[ ]` row in `TASKS.md`, read ONLY that `docs/tasks/X.Y.md` brief and its `Allowed Files`, implement it, verify `<BUILD_AND_TEST_COMMAND>` passes with zero errors, commit and push to `<DEFAULT_BRANCH>`, check `[x]` in `TASKS.md`, and update `HANDOFF.md` (incrementing Date-Batch stamp). Immediately chain into the next unchecked `[ ]` micro-task back-to-back until all tasks are `[x]`, a human blocker is logged in `HANDOFF.md`, or the session hits a 5-hour usage wall (at which point the next 5-hour timer will restart the chain)."
-- Execute the one-time permission test run now so `git`, build tools, and file writes are pre-approved, then start the initial micro-task chain immediately.
+### Step 2: Pass Stage 3 Pre-Dev CI/Smoke Gate, Arm 5-Hour Resume Timer & Start Stage 4 Chain
+1. Complete Task `0.1` (`#1`): wire `.github/workflows/ci.yml` (`01-global-setup/02-github-and-ci.md`), branch protection on `<DEFAULT_BRANCH>`, minimal empty app shell, and `@core` smoke test (`02-project-templates/03-decisions-adr-and-qa.md`). Confirm a **green CI run on GitHub** and Kanban auto-close before advancing `HANDOFF.md` to `Stage 4`.
+2. Use `/automation` (or scheduled triggers) to create a 5-hour resume timer—reset at the top of each new quota cycle—solely to restart the chain whenever a run hits a 5-hour usage wall:
+   - Name: `<REPO> 5h Chain Resume`
+   - Schedule: `CRON_TZ=<YOUR_LOCAL_TIMEZONE> 0 */5 * * *` (or `0 */5 * * *` for UTC; reset at the top of the cycle when starting fresh)
+   - Overlap Guard: `skip_if_still_running: true` (do not interrupt an active chain)
+   - Runs in: `New conversation each run`
+   - Model: `Gemini 4 Neon`
+   - Prompt: "Read `AGENTS.md`, `HANDOFF.md`, and `TASKS.md`. If all items in `TASKS.md` are `[x]`, output 'BUILD COMPLETE — disable this automation' and exit immediately. Otherwise run `git status` to recover or cleanly reset any interrupted partial diff, verify Stage 3 CI/Smoke is complete, then enter the Stage 4 micro-task chain loop: for each next unchecked `[ ]` row in `TASKS.md`, if it is a `QA-X` Periodic QA Review Gate row, run the full Stage 5 QA checklist, move the milestone card to `In Review / QA`, update `HANDOFF.md` with results, and PAUSE for human sign-off. Otherwise read ONLY that `docs/tasks/X.Y.md` brief and its `Allowed Files`, implement it, verify `<BUILD_AND_TEST_COMMAND>` passes with zero errors, commit and push to `<DEFAULT_BRANCH>` (with `Closes #<issue>`), check `[x]` in `TASKS.md`, and update `HANDOFF.md` (incrementing Date-Batch stamp). Immediately chain into the next unchecked `[ ]` micro-task back-to-back until hitting a `QA-X` gate, all tasks `[x]`, a human blocker, or a 5-hour usage wall."
+   - Execute the one-time permission test run now so `git`, build tools, and file writes are pre-approved, then start the initial Stage 4 micro-task chain immediately.
 ```

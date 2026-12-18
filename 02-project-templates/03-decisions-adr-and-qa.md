@@ -103,3 +103,20 @@ export default defineConfig({
   },
 });
 ```
+
+## 4. Mandatory Periodic QA Review Gates (Stage 5)
+
+To keep chained micro-tasks fast **without** letting subtle regressions or UX drift accumulate across sprints, enforce three explicit QA checkpoints across the Agile Dev Cycle:
+
+| Checkpoint | Cadence / Trigger | What Must Pass | Kanban / `HANDOFF.md` Action |
+| :--- | :--- | :--- | :--- |
+| **1. Pre-Dev Smoke Gate** *(Stage 3)* | Once before active feature coding begins | Formal `.github/workflows/ci.yml` + empty app shell + baseline `@core` smoke test pass on GitHub Actions. | Close setup issue (`#1`); advance `HANDOFF.md` to `Stage 4`. |
+| **2. Per-Task Build Gate** *(Stage 4)* | After every single micro-task commit | Fast 1-line `<BUILD_CMD> && <TEST_CMD>` passes with zero errors before `git push`. | Reference `Closes #<issue>` so GitHub Projects moves card to **`Done`**. |
+| **3. Mandatory Periodic QA Review Gate** *(Stage 5)* | Every **milestone / epic boundary** (or every **3–5 chained micro-tasks**) | **Pause the micro-task chain.** Run the full test suite (lint + type-check + unit/integration + E2E / visual `/browser` check), verify against `SPEC.md`, and audit secrets/ghost data. | Move milestone card to **`In Review / QA`**; log defects as `B-####` GitHub Issues; get quick human sign-off before opening the next milestone or Stage 6 release. |
+
+### Periodic QA Gate Checklist (`QA-X` Row in `TASKS.md`)
+
+1. **Full Automated Suite Green:** Lint, type-check, unit/integration, and E2E/contract tests all pass on a clean CI run.
+2. **Spec Alignment Check:** Every completed task in the milestone matches `SPEC.md` with no ghost/hardcoded mock data left behind.
+3. **Defect Triage:** Any failure or UX flaw is logged as a numbered GitHub Issue (`B-####`) in **`Ready`** and resolved before closing the gate.
+4. **Human Review Handoff:** Summarize what shipped, attach screenshots/test output if applicable, update `HANDOFF.md`, and wait for human sign-off before starting the next milestone chain.

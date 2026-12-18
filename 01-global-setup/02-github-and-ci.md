@@ -33,3 +33,31 @@ jobs:
 ## 3. Reusable GitHub Actions Reference & Gotchas
 
 Maintain only active reusable actions (Node/TypeScript CI, Rust/Cargo checks, Playwright feature suites, and production web deploys). Deprecate and remove stale stubs for superseded execution environments.
+
+## 4. Pre-Dev CI/CD Pipeline Gate (Stage 3 Mandatory Checkpoint)
+
+Before starting **Stage 4** feature development in any new repository, wire and verify a formal CI workflow on `main` so every micro-task commit is automatically validated:
+
+1. **Create `.github/workflows/ci.yml`** running on `push` to `main` and `pull_request` into `main` (install dependencies → lint/type-check → build → `@core` smoke tests).
+2. **Protect `main`** with a GitHub Ruleset requiring passing CI checks while granting repo owners/org admins bypass access.
+3. **Verify a Green Baseline Run:** Push the minimal empty shell + smoke test (Task `0.1` / `#1`) and confirm GitHub Actions turns green before chaining any feature micro-tasks.
+
+```yaml
+# Minimal stack-agnostic starter CI workflow (.github/workflows/ci.yml)
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Add your stack setup step (actions/setup-node, dtolnay/rust-toolchain, actions/setup-python, etc.)
+      - name: Build & Smoke Gate
+        run: <BUILD_CMD> && <TEST_CMD>
+```
