@@ -28,6 +28,7 @@ The Playbook is organized into four numbered tiers from getting started to autom
   * [`03-quota-and-monitors.md`](./01-global-setup/03-quota-and-monitors.md) — Quota Optimization & Usage Monitors
   * [`04-github-basics-and-kanban.md`](./01-global-setup/04-github-basics-and-kanban.md) — GitHub Basics, Kanban & Project Management
 * **`02-project-templates/`** — Project Templates
+  * [`00-creating-a-project-spec.md`](./02-project-templates/00-creating-a-project-spec.md) — Creating a Project Spec (`SPEC.md`) Guide
   * [`01-starter-repo-kit.md`](./02-project-templates/01-starter-repo-kit.md) — Starter Repo Kit (`AGENTS.md`, `TASKS.md`, `HANDOFF.md`, `.antigravityignore`)
   * [`02-dewey-codes-and-versioning.md`](./02-project-templates/02-dewey-codes-and-versioning.md) — Base Dewey Code System (`LLL.MMM.CCC.III.PPP`) & Versioning
   * [`03-decisions-adr-and-qa.md`](./02-project-templates/03-decisions-adr-and-qa.md) — Decision Queue, ADR & Multi-Stack QA Templates
@@ -35,7 +36,7 @@ The Playbook is organized into four numbered tiers from getting started to autom
   * [`05-sdk-first-dev.md`](./02-project-templates/05-sdk-first-dev.md) — SDK-First Development & External Dev Guide
   * [`06-architecture-and-scaffolding.md`](./02-project-templates/06-architecture-and-scaffolding.md) — App Architecture, Scaffolding & Frontend-Backend Boundaries
 * **`03-workflows/`** — Workflows & Automation
-  * [`01-ai-harnesses-and-routing.md`](./03-workflows/01-ai-harnesses-and-routing.md) — AI-Agnostic Harnesses, Model Routing & Multi-Model Handoffs
+  * [`01-ai-harnesses-and-routing.md`](./03-workflows/01-ai-harnesses-and-routing.md) — AI-Agnostic Harnesses, Model Routing & Handoffs
   * [`02-cloud-automation-and-bootstrap.md`](./03-workflows/02-cloud-automation-and-bootstrap.md) — 6-Hour Cloud Automation & Bootstrap
   * [`03-design-driven-dev.md`](./03-workflows/03-design-driven-dev.md) — Design-Driven Development (Figma & Alternatives)
   * [`04-compile-host-deploy.md`](./03-workflows/04-compile-host-deploy.md) — Compile, Host & Deploy Playbook

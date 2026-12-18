@@ -10,7 +10,7 @@ The Playbook is partitioned into four distinct logical partitions designed to tr
 | :--- | :--- | :--- |
 | [`00-*.md`](./00-index-and-philosophy.md) | Start Here | Foundations, system philosophies, [Playbook Index](./00-index-and-philosophy.md), this walkthrough guide, and the [Plain-English Tech & AI Glossary](./00-tech-and-ai-glossary.md) for first-time builders. |
 | [`01-global-setup/`](./01-global-setup/01-global-rules.md) | Global Setup | Workstation configuration, account guardrails, Kanban practices, and quota telemetry. |
-| [`02-project-templates/`](./02-project-templates/01-starter-repo-kit.md) | Per-Project Templates | Repository control files (`AGENTS.md`, `TASKS.md`, `HANDOFF.md`), stack selectors, and QA gates. |
+| [`02-project-templates/`](./02-project-templates/00-creating-a-project-spec.md) | Per-Project Templates | [Creating a Project Spec (`SPEC.md`)](./02-project-templates/00-creating-a-project-spec.md), repository control files (`AGENTS.md`, `TASKS.md`, `HANDOFF.md`), stack selectors, and QA gates. |
 | [`03-workflows/`](./03-workflows/01-ai-harnesses-and-routing.md) | Workflows & Automation | Multi-harness routing engines, headless 6-hour cron loops, and Figma translation pipelines. |
 
 ## Phase 1: One-Time Machine & Account Setup
@@ -63,6 +63,7 @@ Execute this phase every time you scaffold a new repository, functional module, 
 
 ### Step 0: Idea → 1-Page MVP Spec (`SPEC.md`)
 
+* **Reference Document:** [Creating a Project Spec (`SPEC.md`) Guide](./02-project-templates/00-creating-a-project-spec.md)
 * **Reference Artifact:** `SPEC.md` (Repository Root)
 * **Configuration Target:** Core Product Scope & Non-Goals
 * **Implementation Checklist:**
@@ -128,7 +129,7 @@ These procedural steps guide day-to-day active software construction, scheduled 
 
 ### Step 8: Multi-Harness Integration & Routing
 
-* **Reference Document:** [AI-Agnostic Harnesses, Model Routing & Multi-Model Handoffs](./03-workflows/01-ai-harnesses-and-routing.md)
+* **Reference Document:** [AI-Agnostic Harnesses, Model Routing & Handoffs](./03-workflows/01-ai-harnesses-and-routing.md)
 * **Configuration Target:** Workspace AI Model Configuration
 * **Implementation Checklist:**
   * Apply the Universal Adapter principle: maintain a single source of truth in `AGENTS.md` and reference it directly from secondary configs (`CLAUDE.md`, `.cursor/rules`).
@@ -178,6 +179,6 @@ Review this matrix to verify which documents are mandatory for your delivery mod
 
 | Execution Context | Mandatory Documentation | Recommended to Skip |
 | :--- | :--- | :--- |
-| **Weekend 2–3 Day Prototype**<br>Rapid micro-apps, proofs-of-concept, hackathons | [README](./README.md)<br>[Global Rules](./01-global-setup/01-global-rules.md)<br>[Quota Monitors](./01-global-setup/03-quota-and-monitors.md)<br>[Starter Repo Kit](./02-project-templates/01-starter-repo-kit.md)<br>[6-Hour Cloud Automation](./03-workflows/02-cloud-automation-and-bootstrap.md)<br>[Compile, Host & Deploy](./03-workflows/04-compile-host-deploy.md) | [Dewey Classification](./02-project-templates/02-dewey-codes-and-versioning.md)<br>[ADR Repositories](./02-project-templates/03-decisions-adr-and-qa.md)<br>[SDK-First Dev](./02-project-templates/05-sdk-first-dev.md)<br>[Design-Driven Dev Pipeline](./03-workflows/03-design-driven-dev.md) |
-| **Full Production App**<br>Commercial platforms, multi-tenant SaaS, enterprise core | Complete sequence across [`00-*.md`](./00-index-and-philosophy.md), [`01-global-setup/`](./01-global-setup/01-global-rules.md), [`02-project-templates/`](./02-project-templates/01-starter-repo-kit.md), and [`03-workflows/`](./03-workflows/01-ai-harnesses-and-routing.md) | None |
-| **New to Git & AI Engineering**<br>Initial onboarding, first assisted repository build | [README](./README.md) *(run Onboarding Prompt)*<br>[Plain-English Glossary](./00-tech-and-ai-glossary.md)<br>[GitHub Basics & Kanban](./01-global-setup/04-github-basics-and-kanban.md)<br>[Base Tech Stacks](./02-project-templates/04-base-tech-stacks.md) | [Autonomous Cloud Crons](./03-workflows/02-cloud-automation-and-bootstrap.md)<br>Complex Multi-Model Handoffs |
+| **Weekend 2–3 Day Prototype**<br>Rapid micro-apps, proofs-of-concept, hackathons | [README](./README.md)<br>[Global Rules](./01-global-setup/01-global-rules.md)<br>[Quota Monitors](./01-global-setup/03-quota-and-monitors.md)<br>[Creating a Project Spec](./02-project-templates/00-creating-a-project-spec.md)<br>[Starter Repo Kit](./02-project-templates/01-starter-repo-kit.md)<br>[6-Hour Cloud Automation](./03-workflows/02-cloud-automation-and-bootstrap.md)<br>[Compile, Host & Deploy](./03-workflows/04-compile-host-deploy.md) | [Dewey Classification](./02-project-templates/02-dewey-codes-and-versioning.md)<br>[ADR Repositories](./02-project-templates/03-decisions-adr-and-qa.md)<br>[SDK-First Dev](./02-project-templates/05-sdk-first-dev.md)<br>[Design-Driven Dev Pipeline](./03-workflows/03-design-driven-dev.md) |
+| **Full Production App**<br>Commercial platforms, multi-tenant SaaS, enterprise core | Complete sequence across [`00-*.md`](./00-index-and-philosophy.md), [`01-global-setup/`](./01-global-setup/01-global-rules.md), [`02-project-templates/`](./02-project-templates/00-creating-a-project-spec.md), and [`03-workflows/`](./03-workflows/01-ai-harnesses-and-routing.md) | None |
+| **New to Git & AI Engineering**<br>Initial onboarding, first assisted repository build | [README](./README.md) *(run Onboarding Prompt)*<br>[Plain-English Glossary](./00-tech-and-ai-glossary.md)<br>[GitHub Basics & Kanban](./01-global-setup/04-github-basics-and-kanban.md)<br>[Creating a Project Spec](./02-project-templates/00-creating-a-project-spec.md)<br>[Base Tech Stacks](./02-project-templates/04-base-tech-stacks.md) | [Autonomous Cloud Crons](./03-workflows/02-cloud-automation-and-bootstrap.md)<br>Complex Multi-Model Handoffs |

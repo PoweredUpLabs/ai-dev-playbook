@@ -41,7 +41,7 @@ Before writing or modifying any repository files, pause and prompt the user to c
 Wait for the user's response before proceeding to Step 1.
 
 ### Step 1: Pull Spec Once & Slice Into Atomic Briefs
-1. Read `<DRIVE_SPEC_NAME>` from the attached Google Drive folder (or local path) and save it to `SPEC.md` in the repo root.
+1. Read `<DRIVE_SPEC_NAME>` from the attached Google Drive folder (or local path) and save it to `SPEC.md` in the repo root (or draft `SPEC.md` from a plain-English description using `02-project-templates/00-creating-a-project-spec.md`).
 2. Slice `SPEC.md` into small, self-contained task briefs inside `docs/tasks/` (`1.1.md`, `1.2.md`, ...), each <= 50 lines, containing ONLY the exact interfaces, formulas, and exit checks needed for that single sub-task.
 3. Create `.antigravityignore` ignoring dependency/build directories (`node_modules/`, `dist/`, `target/`), `.git/`, and `SPEC.md`.
 4. Create `TASKS.md` with columns: `Done | ID | Scope | Allowed Files | Target Model | Exit Check` (incorporating ticket IDs where applicable).
