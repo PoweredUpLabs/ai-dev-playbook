@@ -12,10 +12,11 @@ This Playbook is **100% AI-agnostic**. An **AI harness** is the app or runtime w
 | **Cursor** | Background/cloud flows | — | `cursor-agent` | Cursor IDE & Composer | User Rules + scoped `.cursor/rules/*.mdc` + `.cursorignore`. |
 | **Hermes / Local** | Optional API fallback | Local/NAS runtime & dashboards | CLI/daemon + MCP bridges | MCP-linked to IDE | Keep one lean `AGENTS.md`; use local models (e.g., Qwen, Kimi, Gemma) for PM/ops. |
 
-## 2. Zero-Clone Start & Local Cloning
+## 2. Read-Only Reference, Temporary Drop-In & Clean Uninstall
 
-* **Zero-Clone:** Attach the Playbook + spec/repo in web/desktop workspaces first to draft `SPEC.md` and confirm setup options.
-* **Local Clone:** `git clone https://github.com/PoweredUpLabs/ai-dev-playbook.git` downloads files and Git history locally for CLI/IDE workflows and `git pull`/`git push`.
+* **Read-Only Default (Never Build Inside This Repo):** Treat `PoweredUpLabs/ai-dev-playbook` as strictly read-only. Always point your AI at it as a reference, migrate only your tailored starter files (`SPEC.md`, `AGENTS.md`, `TASKS.md`, `HANDOFF.md`, `.antigravityignore`, `docs/tasks/`) into **your own target repository**, and then detach `ai-dev-playbook` from your cloud workspace so it never interferes with your project.
+* **Temporary Drop-In (Single-Repo Harnesses):** If your harness can only read one repo at a time, drop a temporary copy into `.ai-dev-playbook/` (`git clone --depth=1 https://github.com/PoweredUpLabs/ai-dev-playbook.git .ai-dev-playbook && rm -rf .ai-dev-playbook/.git`), run the onboarding prompt to migrate your starter files into your repo root, and then run the **Uninstall / Cleanup Prompt** in [`README.md`](../README.md) (or `rm -rf .ai-dev-playbook`) to remove it cleanly.
+* **Fork / Local Clone (Only to Edit the Playbook):** Only fork or `git clone https://github.com/PoweredUpLabs/ai-dev-playbook.git` if you want your own editable copy of the Playbook itself.
 
 ## 3. Model Routing & Threading Rules
 

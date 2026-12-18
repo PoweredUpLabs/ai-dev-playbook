@@ -36,6 +36,7 @@ Create a Remote Project in `antigravity.google.com`, attach your GitHub repo and
 
 ```text
 You are setting up a cloud-first, ultra-low-prefill development pipeline for `<ORG/REPO>` on default branch `<DEFAULT_BRANCH>`.
+Treat `PoweredUpLabs/ai-dev-playbook` as strictly READ-ONLY—write all generated files ONLY inside `<ORG/REPO>` and never commit project files into the Playbook repo.
 
 ### Step 0: Interactive Setup Questionnaire
 Before writing or modifying any repository files, pause and prompt the user to confirm or provide the following project variables:
@@ -49,13 +50,13 @@ Before writing or modifying any repository files, pause and prompt the user to c
 Wait for the user's response before proceeding to Step 1.
 
 ### Step 1: Pull Spec Once & Slice Into Atomic Briefs
-1. Read `<DRIVE_SPEC_NAME>` from the attached Google Drive folder (or local path) and save it to `SPEC.md` in the repo root (or draft `SPEC.md` from a plain-English description using `02-project-templates/00-creating-a-project-spec.md`).
+1. Read `<DRIVE_SPEC_NAME>` from the attached Google Drive folder (or local path) and save it to `SPEC.md` in `<ORG/REPO>` root (or draft `SPEC.md` from a plain-English description using `02-project-templates/00-creating-a-project-spec.md`).
 2. Slice `SPEC.md` into small, self-contained task briefs inside `docs/tasks/` (`1.1.md`, `1.2.md`, ...), each <= 50 lines, containing ONLY the exact interfaces, formulas, and exit checks needed for that single sub-task.
 3. Create `.antigravityignore` ignoring dependency/build directories (`node_modules/`, `dist/`, `target/`), `.git/`, and `SPEC.md`.
 4. Create `TASKS.md` with columns: `Done | ID | Scope | Allowed Files | Target Model | Exit Check` (incorporating ticket IDs where applicable).
 5. Create `HANDOFF.md` (<= 15 lines) tracking Release/Build Stamp (`v0.1.0` / `vYY.MM.DDb1`), Last Completed Sub-Task, Last Passing Commit, Next Sub-Task, and Blockers.
 6. Create a concise `AGENTS.md` (<= 30–40 lines) incorporating the confirmed tech stack, `<BUILD_AND_TEST_COMMAND>`, non-negotiable invariants, low-prefill read rules, and the chained micro-task execution loop (checkpointing after every micro-task and chaining back-to-back until done, blocked, or hitting a 5-hour usage wall).
-7. Commit and push all setup files to `<DEFAULT_BRANCH>`.
+7. Remove any temporary `.ai-dev-playbook/` drop-in folder if one was created, commit and push all setup files to `<ORG/REPO>` on `<DEFAULT_BRANCH>`, and remind the user to detach `PoweredUpLabs/ai-dev-playbook` from their cloud workspace.
 
 ### Step 2: Arm the 5-Hour Quota-Reset Resume Timer & Start the Chain
 Use `/automation` (or scheduled triggers) to create a 5-hour resume timer—reset at the top of each new quota cycle—solely to restart the chain whenever a run hits a 5-hour usage wall:
