@@ -21,4 +21,30 @@ This Playbook is **100% AI-agnostic**. An **AI harness** is the app or runtime w
 ## 3. Model Routing & Threading Rules
 
 * Route heavy architecture/math to top reasoning tiers, routine builds to primary coding tiers, small edits/lint to fast tiers, and PM/MCP triage to local/low-cost workers.
-* Never swap models mid-thread during active tuning; hand off across harnesses via Git commits + `HANDOFF.md`.
+* Never swap models mid-thread during active tuning (preserves prompt cache and thread state); hand off across harnesses via Git commits plus **GitHub issue comments** on the completed ticket (see [Multi-Agent Swarm Handoffs](../01-global-setup/04-github-basics-and-kanban.md#6-multi-agent-swarm-handoffs-github-issue-comments-vs-handoffmd)). Use `HANDOFF.md` only when a single agent owns the repo.
+
+## 4. Swarm Lane Routing & Model Tiering
+
+Running multiple harnesses on one repo works when **lanes** are explicit, scopes do not overlap, and each thread stays on one model tier.
+
+**Split lanes by harness and quota profile:**
+
+| Lane role | Typical harness / tier | Scope |
+| :--- | :--- | :--- |
+| **Design / visuals** | High-quota cloud agent (e.g., Figma MCP, layout specs) | Mockups, tokens, copy—no app code unless a dedicated design branch. |
+| **Parallel dev** | One agent per branch (`Claude`, `Cursor`, `Antigravity`, `Grokbot`, …) | 1–2 files or one atomic issue each; issue labels mark the lane. |
+| **Coordinator / triage** | Fast or local model | Unblocks stalled issues, small fixes, CI nudges—fills gaps without stealing another lane’s files. |
+
+**Model tiering per micro-task:**
+
+* Pick the **smallest model** that still meets the task bar (reasoning depth, tool use, context size).
+* **Do not change models inside an active thread**—start a fresh thread (or harness handoff) when you need a different tier.
+* Document the chosen tier in the issue comment handoff so the next agent does not upshift blindly.
+
+**Quota wall recovery (optional cron):**
+
+Schedule a lightweight job (e.g., `0 */5 * * *` — every five hours) that **only** restarts agent chains that stopped at a quota/rate limit. Each restart should:
+
+* Open a **new conversation** (clean context, no stale partial diffs).
+* Read the latest **issue comment handoffs** and open issues for its lane label.
+* Pick the next **unblocked** micro-task with non-overlapping file scope—never replay an in-progress branch another agent owns.
