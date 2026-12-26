@@ -61,3 +61,22 @@ Already working inside another project management tool or collaborating with non
 * **Do NOT enable heavy PM MCP servers on every coding turn** if you don't need them—tool schemas eat your 5-hour quota silently.
 * **Sync at Milestone Boundaries:** Let your Kanban board (GitHub Projects, Linear, Jira, etc.) hold high-level features and epics, while your repo's `TASKS.md` + `docs/tasks/X.Y.md` holds the ultra-light atomic steps for the current sprint.
 * **Standard Commit Convention:** Always end task commits/PRs with the ticket reference (`Closes #12`, `Fixes LIN-45`, or `PROJ-42`) so any connected board updates itself automatically with zero manual dragging.
+
+## 6. Multi-Agent Swarm Handoffs (GitHub Issue Comments vs. `HANDOFF.md`)
+
+When several AI agents (e.g., Claude, Cursor, Antigravity, Grokbot) swarm one repository in parallel—each on its own branch—a single shared `HANDOFF.md` becomes a merge-conflict magnet. Every agent touching the same file fights for the same diff.
+
+**Default for multi-agent swarms:** Post each concise handoff as a **GitHub issue comment** on the issue just completed (or on that lane’s tracker issue), not as another commit to `HANDOFF.md`.
+
+Keep each comment to **≤15 lines**:
+
+* **What shipped** — branch/PR link and one-line summary.
+* **Checks run** — build, lint, tests, or “not run (reason).”
+* **Next unblocked issue** — issue number and lane, or a clear **blocker** if nothing is unblocked.
+
+Reserve repo-root `HANDOFF.md` for **single-agent** workflows only, where one harness owns the file end-to-end.
+
+**Pair issue-comment handoffs with lane isolation:**
+
+* Apply **explicit agent lane labels** on issues (`Claude`, `Cursor`, `Antigravity`, `Grokbot`, `Powerline`, etc.) so triage and cron restarts know which harness owns which card.
+* Scope each micro-task to **1–2 non-overlapping files** (or a single module) so parallel agents never edit the same paths on different branches.
